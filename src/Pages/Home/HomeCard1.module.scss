@@ -1,0 +1,52 @@
+@use "../../styles/variables" as *;
+.card_content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  border-radius: $card-border-radius;
+  padding-bottom: 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: 0.5s;
+  &:hover {
+    transform: scale(1.05);
+  }
+  // border-radius: $card-border-radius;
+  //   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  //   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  .img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: $card-border-radius;
+    border-top-right-radius: $card-border-radius;
+  }
+  a {
+    text-decoration: none;
+  }
+  h3,
+  p,
+  a {
+    margin-inline: 1rem;
+  }
+  span{
+    font-weight: bold;
+    color: $secondary-color;
+  }
+  .button {
+    background-color: $secondary-color;
+    color: white;
+    border: none;
+    width: 90%;
+    margin-inline: auto;
+    padding: 0.8rem 1rem;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    &:hover {
+      background-color: ($secondary-color, 10%);
+    }
+  }
+}

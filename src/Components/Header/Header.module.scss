@@ -1,0 +1,190 @@
+@use "../../styles/variables" as *;
+.header {
+  // position: relative;
+  // z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  background-color: $secondary-color;
+  font-family: $font-family;
+}
+a {
+  color: white;
+}
+.nav_links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+nav {
+  font-size: 18px;
+  font-weight: 400;
+}
+ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav_links li a {
+  text-decoration: none;
+  color: #fff;
+  &:hover {
+    border-bottom: 2px solid $primary-color;
+    transition: background-color 0.3s ease;
+  }
+}
+.btn_container {
+  display: flex;
+  gap: 10px;
+  a {
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .login {
+    border-radius: 8px;
+    cursor: pointer;
+    color: $primary-color;
+    &:hover {
+      border-bottom: 2px solid #fff;
+      border-radius: 0;
+      transition: background-color 0.3s ease;
+    }
+  }
+  .signup {
+    background-color: $primary-color;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    &:hover {
+      background-color: ($primary-color, 2%);
+    }
+  }
+}
+
+.menu {
+  display: none;
+}
+@media (max-width: 768px) {
+  .nav_links {
+    display: none;
+  }
+  .menu {
+    display: block;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+  }
+}
+// .overlay {
+//   // position: fixed;
+//   display: flex;
+//   top: 0;
+//   left: 0;
+//   width: 100%;
+//   height: 100%;
+//   z-index: 1000;
+//   background-color: rgba(0, 0, 0, 0.6);
+//   opacity: 0;
+//   transition: opacity 0.3 ease-in-out;
+// }
+.nav_modal {
+  background-color: $primary-color;
+  font-family: $font-family;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  width: 50%;
+  height: 100%;
+  cursor: pointer; /* start off screen */
+  transition: right 0.3s ease-in-out;
+  .close_menu {
+    color: #fff;
+    display: flex;
+    align-items: end;
+    font-size: 40px;
+    position: absolute;
+    right: 0;
+    margin-right: 2rem;
+    top: 1rem;
+    &:hover {
+      background-color: #fff;
+      color: $primary-color;
+      transition: background-color 0.3s ease;
+    }
+  }
+  .show {
+    right: 0;
+  }
+  a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+  }
+  .nav_links {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 6rem;
+  }
+  .login_nav:hover,
+  .home_nav:hover,
+  .about_nav:hover {
+    background-color: #fff;
+    color: $secondary-color;
+    transition: background-color 0.3s ease;
+    padding: 6px 50px;
+    text-align: center;
+    border-radius: $card-border-radius;
+    border: 2px solid $secondary-color;
+    transition: background-color 0.3s ease;
+  }
+  .nav_signup {
+    background-color: #fff;
+    padding: 6px 50px;
+    color: $primary-color;
+    // border: 2px solid $secondary-color;
+    border-radius: $card-border-radius;
+    &:hover {
+      background-color: $secondary-color;
+      transition: background-color 0.3s ease;
+      border: 2px solid #fff;
+      color: #fff;
+    }
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 2rem;
+    p {
+      color: #fff;
+    }
+    a {
+      text-decoration: none;
+      color: $secondary-color;
+      border: 2px solid $secondary-color;
+      padding: 8px 30px;
+      border-radius: $card-border-radius;
+      &:hover {
+        transition: background-color 0.3s ease;
+        background-color: #fff;
+      }
+    }
+  }
+}
+.hidden {
+  right: -1000px;
+}
